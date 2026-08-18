@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CATCART - Order Confirmed!</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="header-container">
+    <a href="index.html" class="logo-container">
+      <div class="logo-icon">🐱🛒</div>
+      <div class="logo-text">
+        <span>CATCART</span>
+        <span class="sub-brand">10 Meow-nutes</span>
+      </div>
+    </a>
+
+    <!-- Delivery Address Pin -->
+    <div class="address-picker" onclick="openAddressModal()">
+      <div class="address-title">
+        <i class="fas fa-map-marker-alt" style="color: var(--primary-green);"></i>
+        <span id="header-address-label">Delivering to Home</span>
+      </div>
+      <div class="address-desc" id="header-address-detail">24 Purrfect Garden, Meow Nagar</div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="global-search-input" class="search-input" placeholder="Search milk, cat food, bread...">
+    </div>
+
+    <!-- Actions (Login, Cart) -->
+    <div class="nav-actions">
+      <div id="header-account-btn">
+        <button onclick="openLoginModal()" class="login-nav-btn">Login</button>
+      </div>
+
+      <button class="cart-nav-btn" onclick="toggleCartDrawer()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="header-cart-btn-text">My Cart</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Success Tracker Content -->
+  <main class="main-wrapper">
+    
+    <div class="success-card">
+      <div class="success-check-icon">
+        <i class="fas fa-check"></i>
+      </div>
+      
+      <h2>Order Confirmed!</h2>
+      <p id="success-header-subtitle">Your groceries are on the way. Whisker Billy is preparing your package.</p>
+
+      <!-- ETA Countdown Panel -->
+      <div class="delivery-eta-panel">
+        <div class="eta-label">Arriving in</div>
+        <div class="eta-timer" id="eta-countdown-clock">10:00</div>
+        <p style="font-size: 0.75rem; color: #b45309; font-weight: 700; margin-top: 5px; margin-bottom: 0;">MEOW-NUTES LIVE DELIVERY TIMER</p>
+      </div>
+
+      <!-- Live Order Progress Timeline -->
+      <div class="tracker-timeline">
+        <!-- Step 1 -->
+        <div class="timeline-step active" id="step-received">
+          <div class="step-marker"></div>
+          <div class="step-details">
+            <strong>Order Received</strong>
+            <p id="time-received">We have received your order details.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-step current" id="step-preparing">
+          <div class="step-marker"></div>
+          <div class="step-details">
+            <strong>Preparing Package at Cat Depot</strong>
+            <p id="desc-preparing">Rider is packing your fresh essentials.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-step" id="step-transit">
+          <div class="step-marker"></div>
+          <div class="step-details">
+            <strong>Out for Delivery</strong>
+            <p id="desc-transit">Rider Whisker Billy is zooming to your cave!</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-step" id="step-arrived">
+          <div class="step-marker"></div>
+          <div class="step-details">
+            <strong>Arrived & Delivered</strong>
+            <p>Enjoy your fresh items and kitty treats!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Receipt Summary -->
+      <div class="checkout-card" style="margin-top: 40px; text-align: left;">
+        <h3 style="font-size: 1rem; border-bottom: 1px solid #f3f4f6; padding-bottom: 12px; margin-bottom: 15px;">
+          <i class="fas fa-file-invoice-dollar"></i> Order Invoice: <span id="invoice-id" style="color: var(--primary-green);">CC-123456</span>
+        </h3>
+        
+        <div style="font-size: 0.8rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 15px;">
+          <div><strong>Order Date:</strong> <span id="invoice-date">18/08/2026</span></div>
+          <div><strong>Order Time:</strong> <span id="invoice-time">11:15 PM</span></div>
+          <div><strong>Delivery Address:</strong> <span id="invoice-address">24 Purrfect Garden, Meow Nagar</span></div>
+        </div>
+
+        <!-- Purchased items list -->
+        <div id="invoice-items-list" style="margin-bottom: 15px;">
+          <!-- Loaded dynamically -->
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: 800; border-top: 1px dashed #e5e7eb; padding-top: 12px;">
+          <span>Total Paid (incl. taxes)</span>
+          <span id="invoice-total">₹0</span>
+        </div>
+      </div>
+
+      <a href="index.html" class="primary-btn" style="display: inline-block; width: auto; margin-top: 35px; padding: 12px 35px;">
+        <i class="fas fa-shopping-bag"></i> Continue Shopping
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="main-wrapper">
+    <div class="footer-bottom" style="border-top: 1px solid #E5E7EB; padding-top: 30px; margin-top: 40px;">
+      <p>&copy; 2026 CATCART Quick Commerce. Blinkit Clone Project. Purred with ❤️ by Antigravity.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Overlay (Empty since cart was cleared) -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3>My Cart Drawer</h3>
+        <button class="close-modal-btn" onclick="toggleCartDrawer()">&times;</button>
+      </div>
+      <div class="cart-drawer-items" id="cart-drawer-items"></div>
+    </div>
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Success Page Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Fetch order details from localStorage
+      const order = JSON.parse(localStorage.getItem('catcart_last_order'));
+      
+      if (!order) {
+        // Fallback mockup details if directly loaded
+        renderMockupInvoice();
+      } else {
+        renderInvoice(order);
+      }
+
+      // 2. Start Countdown Timer from 10 minutes
+      startCountdownTimer();
+    });
+
+    function renderInvoice(order) {
+      document.getElementById('invoice-id').textContent = order.orderId;
+      document.getElementById('invoice-date').textContent = order.date;
+      document.getElementById('invoice-time').textContent = order.time;
+      document.getElementById('invoice-address').textContent = order.address;
+      document.getElementById('invoice-total').textContent = order.total;
+
+      // Populate items list
+      const container = document.getElementById('invoice-items-list');
+      let html = '';
+      order.items.forEach(item => {
+        html += `
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; padding: 6px 0; border-bottom: 1px solid #f9fafb; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 4px; overflow: hidden; border: 1px solid #e5e7eb; flex-shrink: 0;">
+                ${productImageHTML(item, '')}
+              </div>
+              <span style="color: var(--text-dark); font-weight: 600;">${item.name} <span style="color: var(--text-muted); font-weight: normal;">(x${item.quantity})</span></span>
+            </div>
+            <span style="font-weight: 700;">₹${item.price * item.quantity}</span>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+
+      // Timestamp of step
+      document.getElementById('time-received').textContent = `Received at ${order.time}`;
+    }
+
+    function renderMockupInvoice() {
+      const mockOrder = {
+        orderId: 'CC-982461',
+        date: new Date().toLocaleDateString(),
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        address: '24 Purrfect Garden, Meow Nagar, Delhi NCR - 110001',
+        total: '₹377',
+        items: [
+          { name: 'Fresh Hybrid Tomato', quantity: 2, price: 32 },
+          { name: 'Whiskas Dry Cat Food (Ocean Fish)', quantity: 1, price: 189 },
+          { name: 'Amul Taaza Toned Milk', quantity: 3, price: 28 }
+        ]
+      };
+      renderInvoice(mockOrder);
+    }
+
+    // 10 minute countdown timer simulation with step updates
+    function startCountdownTimer() {
+      const clock = document.getElementById('eta-countdown-clock');
+      let totalSeconds = 600; // 10 minutes in seconds
+
+      const interval = setInterval(() => {
+        totalSeconds--;
+
+        if (totalSeconds <= 0) {
+          clearInterval(interval);
+          clock.textContent = "00:00";
+          handleDeliveryArrived();
+          return;
+        }
+
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        clock.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+        // Timeline Step transitions based on countdown duration
+        updateTimelineSteps(totalSeconds);
+      }, 1000);
+    }
+
+    function updateTimelineSteps(secRemaining) {
+      const subTitle = document.getElementById('success-header-subtitle');
+      
+      const stepPreparing = document.getElementById('step-preparing');
+      const stepTransit = document.getElementById('step-transit');
+      
+      const descPreparing = document.getElementById('desc-preparing');
+      const descTransit = document.getElementById('desc-transit');
+
+      // 1. From 10:00 to 08:30 (Remaining seconds: 600 to 510): Packing stage
+      if (secRemaining <= 510 && secRemaining > 120) {
+        // Step 2 completes, Step 3 becomes active
+        if (stepPreparing.classList.contains('current')) {
+          stepPreparing.classList.remove('current');
+          stepPreparing.classList.add('active');
+          descPreparing.textContent = "Packed and handed over to partner at 2 mins ago.";
+          
+          stepTransit.classList.add('current');
+          subTitle.textContent = "Whisker Billy is riding at full velocity to your location!";
+        }
+      }
+
+      // 2. From 02:00 to 00:00 (Remaining seconds: 120 to 0): Out for delivery proximity
+      if (secRemaining <= 120 && secRemaining > 0) {
+        descTransit.textContent = "Rider is 500m away, descending near Purr Post Office.";
+        subTitle.textContent = "Prepare your food bowls! Rider is entering your street.";
+      }
+    }
+
+    function handleDeliveryArrived() {
+      const subTitle = document.getElementById('success-header-subtitle');
+      
+      const stepTransit = document.getElementById('step-transit');
+      const stepArrived = document.getElementById('step-arrived');
+
+      stepTransit.classList.remove('current');
+      stepTransit.classList.add('active');
+
+      stepArrived.classList.add('active');
+      stepArrived.classList.add('current');
+
+      subTitle.innerHTML = `<strong style="color: var(--primary-green);">Meow! Your items have arrived at your door! 🐈🎉</strong>`;
+      
+      // Play a cute soft sound if supported
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // Play double beep
+        playBeep(audioCtx, 880, 0.1);
+        setTimeout(() => playBeep(audioCtx, 1200, 0.15), 150);
+      } catch (e) {
+        console.log("Audio not supported or allowed.");
+      }
+    }
+
+    function playBeep(ctx, freq, duration) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      gain.gain.setValueAtTime(0.1, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.stop(ctx.currentTime + duration);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CATCART - Checkout</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Payment selection styling */
+    .payment-sub-fields {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: #fafafa;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      animation: popIn 0.3s ease;
+    }
+    .payment-radio-option.active + .payment-sub-fields {
+      display: block;
+    }
+    /* Loading overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      z-index: 5000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .loading-overlay.active {
+      display: flex;
+    }
+    .spinner {
+      border: 6px solid #e5e7eb;
+      border-top: 6px solid #0c831f;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="header-container">
+    <a href="index.html" class="logo-container">
+      <div class="logo-icon">🐱🛒</div>
+      <div class="logo-text">
+        <span>CATCART</span>
+        <span class="sub-brand">10 Meow-nutes</span>
+      </div>
+    </a>
+
+    <!-- Delivery Address Pin -->
+    <div class="address-picker" onclick="openAddressModal()">
+      <div class="address-title">
+        <i class="fas fa-map-marker-alt" style="color: var(--primary-green);"></i>
+        <span id="header-address-label">Delivering to Home</span>
+      </div>
+      <div class="address-desc" id="header-address-detail">24 Purrfect Garden, Meow Nagar</div>
+    </div>
+
+    <!-- Search Bar (Disabled for checkout safety) -->
+    <div class="search-wrapper" style="opacity: 0.5; pointer-events: none;">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" class="search-input" placeholder="Search disabled during checkout..." disabled>
+    </div>
+
+    <!-- Actions (Login, Cart) -->
+    <div class="nav-actions">
+      <div id="header-account-btn">
+        <button onclick="openLoginModal()" class="login-nav-btn">Login</button>
+      </div>
+
+      <button class="cart-nav-btn" style="opacity: 0.7; pointer-events: none;">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Secure Checkout</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Checkout Grid Layout -->
+  <main class="main-wrapper checkout-layout">
+    
+    <!-- Left Column: Forms -->
+    <div class="checkout-main">
+      <!-- Delivery Address Card -->
+      <div class="checkout-card">
+        <h3><i class="fas fa-map-marked-alt"></i> Delivery Details</h3>
+        <form id="checkout-address-form">
+          <div class="address-form-grid">
+            <div class="form-group">
+              <label for="c-name">Full Name *</label>
+              <input type="text" id="c-name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+              <label for="c-phone">Phone Number *</label>
+              <input type="tel" id="c-phone" placeholder="10-digit number" maxlength="10" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="c-address">Flat / House No. / Area *</label>
+              <input type="text" id="c-address" placeholder="e.g. Apartment, Sector, Street" required>
+            </div>
+            <div class="form-group">
+              <label for="c-pin">Pincode *</label>
+              <input type="text" id="c-pin" placeholder="6-digit pin" maxlength="6" required>
+            </div>
+            <div class="form-group">
+              <label for="c-city">City *</label>
+              <input type="text" id="c-city" value="Delhi NCR" readonly>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Payment Mode Selector -->
+      <div class="checkout-card">
+        <h3><i class="fas fa-credit-card"></i> Payment Options</h3>
+        <div class="payment-options-list">
+          
+          <!-- UPI -->
+          <div class="payment-radio-option active" onclick="selectPaymentMode('upi')">
+            <input type="radio" name="payment_mode" id="pay-upi" checked>
+            <div class="payment-details-wrap">
+              <i class="fab fa-google-pay" style="font-size: 1.8rem;"></i>
+              <div class="payment-text">
+                <strong>Pay via UPI</strong>
+                <p>Google Pay, PhonePe, Paytm, or any UPI ID</p>
+              </div>
+            </div>
+          </div>
+          <div class="payment-sub-fields" id="sub-upi" style="display: block;">
+            <div class="form-group">
+              <label for="upi-id">UPI ID / VPA *</label>
+              <input type="text" id="upi-id" placeholder="e.g. mobile@ybl or name@upi">
+            </div>
+          </div>
+
+          <!-- CARD -->
+          <div class="payment-radio-option" onclick="selectPaymentMode('card')">
+            <input type="radio" name="payment_mode" id="pay-card">
+            <div class="payment-details-wrap">
+              <i class="far fa-credit-card" style="font-size: 1.4rem;"></i>
+              <div class="payment-text">
+                <strong>Credit or Debit Cards</strong>
+                <p>Visa, MasterCard, RuPay, Maestro, or Amex</p>
+              </div>
+            </div>
+          </div>
+          <div class="payment-sub-fields" id="sub-card">
+            <div class="address-form-grid" style="grid-template-columns: 2fr 1fr 1fr;">
+              <div class="form-group" style="grid-column: span 3;">
+                <label>Card Number</label>
+                <input type="text" placeholder="16-digit card number" maxlength="16">
+              </div>
+              <div class="form-group" style="grid-column: span 2;">
+                <label>Expiry Date</label>
+                <input type="text" placeholder="MM/YY" maxlength="5">
+              </div>
+              <div class="form-group">
+                <label>CVV</label>
+                <input type="password" placeholder="***" maxlength="3">
+              </div>
+            </div>
+          </div>
+
+          <!-- CASH ON DELIVERY -->
+          <div class="payment-radio-option" onclick="selectPaymentMode('cod')">
+            <input type="radio" name="payment_mode" id="pay-cod">
+            <div class="payment-details-wrap">
+              <i class="fas fa-hand-holding-dollar" style="font-size: 1.4rem;"></i>
+              <div class="payment-text">
+                <strong>Cash on Delivery (COD)</strong>
+                <p>Pay cash or scan QR code on arrival at your door</p>
+              </div>
+            </div>
+          </div>
+          <div class="payment-sub-fields" id="sub-cod">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">No extra details required. Please keep change ready for your delivery rider.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Summary & Place Order -->
+    <aside class="checkout-sidebar">
+      <div class="checkout-card" style="padding: 20px;">
+        <h3 style="font-size: 1rem; border-bottom: 1px solid #f3f4f6; padding-bottom: 12px; margin-bottom: 15px;">
+          <i class="fas fa-shopping-bag"></i> Order Summary
+        </h3>
+        
+        <!-- Cart Items List -->
+        <div class="checkout-items-list" id="checkout-items-list">
+          <!-- Loaded dynamically -->
+        </div>
+
+        <!-- Bill Receipt -->
+        <div class="bill-details" style="background: none; padding: 0;">
+          <div class="bill-row">
+            <span>Item Subtotal</span>
+            <span id="checkout-subtotal">₹0</span>
+          </div>
+          <div class="bill-row savings">
+            <span>Item Discount</span>
+            <span id="checkout-discount">₹0</span>
+          </div>
+          <div class="bill-row savings" id="checkout-promo-row" style="display: none;">
+            <span>Coupon Discount (MEOW50)</span>
+            <span id="checkout-promo-discount">-₹50</span>
+          </div>
+          <div class="bill-row">
+            <span>Delivery Partner Fee</span>
+            <span id="checkout-delivery">₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Handling Charge</span>
+            <span id="checkout-handling">₹0</span>
+          </div>
+          <div class="bill-row total" style="font-size: 1.05rem; margin-top: 15px;">
+            <span>Grand Total</span>
+            <span id="checkout-total">₹0</span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button class="primary-btn" style="margin-top: 20px; font-size: 1rem;" onclick="handlePlaceOrder()">
+          Place Order &nbsp;<i class="fas fa-lock"></i>
+        </button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Processing Payment Screen Overlay -->
+  <div class="loading-overlay" id="loading-overlay">
+    <div class="spinner"></div>
+    <h2 id="loader-title" style="font-weight: 800; font-size: 1.4rem; color: var(--text-dark); margin-bottom: 8px;">Processing Payment...</h2>
+    <p id="loader-sub" style="color: var(--text-muted); font-size: 0.9rem;">Do not refresh or close this browser page.</p>
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Checkout Controller -->
+  <script src="js/checkout.js"></script>
+
+</body>
+</html>

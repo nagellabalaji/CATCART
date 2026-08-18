@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CATCART - Delivered in 10 Meow-nutes!</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Styling for 5-slide banner slider */
+    .banner-slides {
+      width: 500% !important; /* For 5 slides */
+    }
+    .slide {
+      width: 20% !important;
+    }
+    /* Custom banner color overrides for CATCART branding */
+    .slide.banner1 {
+      background: linear-gradient(135deg, #FF6B6B 0%, #D84315 100%);
+    }
+    .slide.banner2 {
+      background: linear-gradient(135deg, #10B981 0%, #064E3B 100%);
+    }
+    .slide.banner3 {
+      background: linear-gradient(135deg, #F59E0B 0%, #78350F 100%);
+    }
+    .slide.banner4 {
+      background: linear-gradient(135deg, #EC4899 0%, #831843 100%);
+    }
+    .slide.banner5 {
+      background: linear-gradient(135deg, #6366F1 0%, #1E1B4B 100%);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="header-container">
+    <a href="index.html" class="logo-container">
+      <div class="logo-icon">🐱🛒</div>
+      <div class="logo-text">
+        <span>CATCART</span>
+        <span class="sub-brand">10 Meow-nutes</span>
+      </div>
+    </a>
+
+    <!-- Delivery Address Pin -->
+    <div class="address-picker" onclick="openAddressModal()">
+      <div class="address-title">
+        <i class="fas fa-map-marker-alt" style="color: var(--primary-green);"></i>
+        <span id="header-address-label">Delivering to Home</span>
+      </div>
+      <div class="address-desc" id="header-address-detail">24 Purrfect Garden, Meow Nagar</div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="global-search-input" class="search-input" placeholder="Search milk, cat food, bread...">
+    </div>
+
+    <!-- Actions (Login, Cart) -->
+    <div class="nav-actions">
+      <div id="header-account-btn">
+        <button onclick="openLoginModal()" class="login-nav-btn">Login</button>
+      </div>
+
+      <button class="cart-nav-btn" onclick="toggleCartDrawer()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="header-cart-btn-text">My Cart</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="main-wrapper">
+    
+    <!-- Hero Slider (5 Banners) -->
+    <div class="banner-carousel">
+      <div class="banner-slides" id="banner-slides-container">
+        <!-- Slide 1 -->
+        <div class="slide banner1">
+          <div class="slide-content">
+            <span class="promo-badge">Feline Special</span>
+            <h2>🐱 CAT FOOD FEST<br>Up to 50% OFF</h2>
+            <p>Treat your kitty to premium Whiskas, Sheba and Me-O treats!</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1569591159212-b02ea8a9f239?w=400&q=80" alt="Cat Treats" class="slide-img">
+        </div>
+        <!-- Slide 2 -->
+        <div class="slide banner2">
+          <div class="slide-content">
+            <span class="promo-badge">Daily Fresh</span>
+            <h2>🥬 FRESH VEGETABLES<br>Starting ₹19</h2>
+            <p>Direct from local farms to your kitchen in 10 minutes.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?w=400&q=80" alt="Fresh tomatoes" class="slide-img">
+        </div>
+        <!-- Slide 3 -->
+        <div class="slide banner3">
+          <div class="slide-content">
+            <span class="promo-badge">Morning Boost</span>
+            <h2>🥛 BREAKFAST ESSENTIALS<br>Fresh every morning</h2>
+            <p>Stock up on Amul milk, brown bread, butter, and farm eggs.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80" alt="Fresh Milk" class="slide-img">
+        </div>
+        <!-- Slide 4 -->
+        <div class="slide banner4">
+          <div class="slide-content">
+            <span class="promo-badge">Munchies Craving</span>
+            <h2>🍫 SNACK ATTACK<br>Deals from ₹49</h2>
+            <p>Lays, Kurkure, Cadbury chocolates, and sweet gulab jamuns.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1549007994-cb92ca8a4a77?w=400&q=80" alt="Sweets" class="slide-img">
+        </div>
+        <!-- Slide 5 -->
+        <div class="slide banner5">
+          <div class="slide-content">
+            <span class="promo-badge">Ultimate Store</span>
+            <h2>🐾 CATCART PET STORE<br>Everything your cat loves</h2>
+            <p>From cozy fleece beds and travel carriers to interactive toys.</p>
+          </div>
+          <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&q=80" alt="Cute Cat" class="slide-img">
+        </div>
+      </div>
+
+      <!-- Indicators -->
+      <div class="carousel-indicators">
+        <div class="indicator active" onclick="gotoSlide(0)"></div>
+        <div class="indicator" onclick="gotoSlide(1)"></div>
+        <div class="indicator" onclick="gotoSlide(2)"></div>
+        <div class="indicator" onclick="gotoSlide(3)"></div>
+        <div class="indicator" onclick="gotoSlide(4)"></div>
+      </div>
+    </div>
+
+    <!-- Category Grid (Exactly 15 categories) -->
+    <section>
+      <div class="section-title">
+        <span>Shop by Category</span>
+      </div>
+      <div class="category-grid">
+        <div class="category-card" onclick="goToStore('vegetables-fruits')">
+          <div class="category-icon-wrap">🍅</div>
+          <p>Fruits & Veggies</p>
+        </div>
+        <div class="category-card" onclick="goToStore('dairy-breakfast')">
+          <div class="category-icon-wrap">🥛</div>
+          <p>Dairy & Bread</p>
+        </div>
+        <div class="category-card" onclick="goToStore('snacks-munchies')">
+          <div class="category-icon-wrap">🍪</div>
+          <p>Snacks & Chips</p>
+        </div>
+        <div class="category-card" onclick="goToStore('beverages')">
+          <div class="category-icon-wrap">🥤</div>
+          <p>Beverages</p>
+        </div>
+        <div class="category-card" onclick="goToStore('cat-supplies')">
+          <div class="category-icon-wrap">🐱</div>
+          <p>Cat Supplies</p>
+        </div>
+        <div class="category-card" onclick="goToStore('instant-food')">
+          <div class="category-icon-wrap">🍜</div>
+          <p>Instant Food</p>
+        </div>
+        <div class="category-card" onclick="goToStore('atta-rice-dal')">
+          <div class="category-icon-wrap">🌾</div>
+          <p>Atta, Rice & Dal</p>
+        </div>
+        <div class="category-card" onclick="goToStore('personal-care')">
+          <div class="category-icon-wrap">🧼</div>
+          <p>Personal Care</p>
+        </div>
+        <div class="category-card" onclick="goToStore('cleaning-essentials')">
+          <div class="category-icon-wrap">🧹</div>
+          <p>Cleaning</p>
+        </div>
+        <div class="category-card" onclick="goToStore('chocolates-sweets')">
+          <div class="category-icon-wrap">🍫</div>
+          <p>Sweets</p>
+        </div>
+        <div class="category-card" onclick="goToStore('bakery-bread')">
+          <div class="category-icon-wrap">🍞</div>
+          <p>Bakery & Bread</p>
+        </div>
+        <div class="category-card" onclick="goToStore('meat-eggs')">
+          <div class="category-icon-wrap">🍗</div>
+          <p>Meat & Eggs</p>
+        </div>
+        <div class="category-card" onclick="goToStore('frozen-foods')">
+          <div class="category-icon-wrap">❄️</div>
+          <p>Frozen Foods</p>
+        </div>
+        <div class="category-card" onclick="goToStore('sauces-spreads')">
+          <div class="category-icon-wrap">🍯</div>
+          <p>Sauces & Spreads</p>
+        </div>
+        <div class="category-card" onclick="goToStore('baby-care')">
+          <div class="category-icon-wrap">🍼</div>
+          <p>Baby Care</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Homepage Product Grid Sections -->
+    
+    <!-- 1. 🔥 Trending Now -->
+    <section class="products-container">
+      <div class="section-title">
+        <span>🔥 Trending Now</span>
+        <a href="product.html">See All</a>
+      </div>
+      <div class="products-grid" id="trending-grid"></div>
+    </section>
+
+    <!-- 2. 🐱 Cat Favorites -->
+    <section class="products-container">
+      <div class="section-title">
+        <span>🐱 Cat Favorites</span>
+        <a href="product.html" onclick="goToStore('cat-supplies')">See All</a>
+      </div>
+      <div class="products-grid" id="cat-favorites-grid"></div>
+    </section>
+
+    <!-- 3. 🥬 Fresh Today -->
+    <section class="products-container">
+      <div class="section-title">
+        <span>🥬 Fresh Today</span>
+        <a href="product.html" onclick="goToStore('vegetables-fruits')">See All</a>
+      </div>
+      <div class="products-grid" id="fresh-today-grid"></div>
+    </section>
+
+    <!-- 4. 🥛 Daily Essentials -->
+    <section class="products-container">
+      <div class="section-title">
+        <span>🥛 Daily Essentials</span>
+        <a href="product.html" onclick="goToStore('dairy-breakfast')">See All</a>
+      </div>
+      <div class="products-grid" id="daily-essentials-grid"></div>
+    </section>
+
+    <!-- 5. 🍫 Chocolates & Sweets -->
+    <section class="products-container">
+      <div class="section-title">
+        <span>🍫 Chocolates & Sweets</span>
+        <a href="product.html" onclick="goToStore('chocolates-sweets')">See All</a>
+      </div>
+      <div class="products-grid" id="chocolates-sweets-grid"></div>
+    </section>
+
+    <!-- 6. 💰 Under ₹99 -->
+    <section class="products-container">
+      <div class="section-title">
+        <span>💰 Under ₹99 Deals</span>
+        <a href="product.html">See All</a>
+      </div>
+      <div class="products-grid" id="under-99-grid"></div>
+    </section>
+
+    <!-- 7. ⭐ Best Sellers -->
+    <section class="products-container">
+      <div class="section-title">
+        <span>⭐ Best Sellers</span>
+        <a href="product.html">See All</a>
+      </div>
+      <div class="products-grid" id="best-sellers-grid"></div>
+    </section>
+
+    <!-- 8. 🆕 New Arrivals -->
+    <section class="products-container">
+      <div class="section-title">
+        <span>🆕 New Arrivals</span>
+        <a href="product.html">See All</a>
+      </div>
+      <div class="products-grid" id="new-arrivals-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="main-wrapper" style="margin-top: 0;">
+    <div class="footer-features">
+      <div class="feature-box">
+        <i class="fas fa-bolt"></i>
+        <div>
+          <h4>10 Min Delivery</h4>
+          <p>Super fast delivery from your nearest local Cat Depot warehouse.</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-shield-cat"></i>
+        <div>
+          <h4>Best Prices & Offers</h4>
+          <p>Save big on dairy, fruits, vegetables, and cat supplies.</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i class="fas fa-undo"></i>
+        <div>
+          <h4>Easy Returns</h4>
+          <p>Not happy with a product? Return it at your doorstep, no questions asked.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-footer">
+      <div class="footer-columns">
+        <div class="footer-col brand-desc">
+          <h4>CATCART 🐱🛒</h4>
+          <p>CATCART is India's first cat-themed quick commerce app delivering groceries, kitchen essentials, and cat foods in under 10 minutes. A playground clone for Blinkit.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Categories</h5>
+          <ul>
+            <li><a href="#" onclick="goToStore('vegetables-fruits')">Fruits & Vegetables</a></li>
+            <li><a href="#" onclick="goToStore('dairy-breakfast')">Dairy & Breakfast</a></li>
+            <li><a href="#" onclick="goToStore('snacks-munchies')">Snacks & Munchies</a></li>
+            <li><a href="#" onclick="goToStore('cat-supplies')">Cat & Pet Supplies</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Useful Links</h5>
+          <ul>
+            <li><a href="product.html">Shop Store</a></li>
+            <li><a href="order-success.html">Track Order</a></li>
+            <li><a href="#" onclick="openAddressModal()">Addresses</a></li>
+            <li><a href="#" onclick="openLoginModal()">My Profile</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Stay in Touch</h5>
+          <p>Have whiskers feedback? Contact us at hello@catcart.meow</p>
+          <div style="margin-top: 15px; font-size: 1.2rem; display: flex; gap: 15px;">
+            <i class="fab fa-facebook-f" style="cursor:pointer;"></i>
+            <i class="fab fa-twitter" style="cursor:pointer;"></i>
+            <i class="fab fa-instagram" style="cursor:pointer;"></i>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 CATCART Quick Commerce. Blinkit Clone Project. Purred with ❤️ by Antigravity.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Checkout Bar -->
+  <div class="floating-cart-bar" id="floating-cart-bar" onclick="toggleCartDrawer()">
+    <span id="floating-bar-text">0 Items | ₹0</span>
+    <span>View Cart <i class="fas fa-chevron-right" style="margin-left: 5px;"></i></span>
+  </div>
+
+  <!-- Cart Drawer Overlay -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3>My Cart Drawer</h3>
+        <button class="close-modal-btn" onclick="toggleCartDrawer()">&times;</button>
+      </div>
+      <div class="cart-drawer-items" id="cart-drawer-items">
+        <!-- Rendered Dynamically -->
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer">
+        <div class="bill-details">
+          <h4>Bill Details</h4>
+          <div class="bill-row">
+            <span>Subtotal (Item total)</span>
+            <span id="drawer-subtotal">₹0</span>
+          </div>
+          <div class="bill-row savings">
+            <span>Promo Discount</span>
+            <span id="drawer-savings">₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Delivery Partner Fee</span>
+            <span id="drawer-delivery">₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Handling Charge</span>
+            <span id="drawer-handling">₹0</span>
+          </div>
+          <div class="bill-row total">
+            <span>Grand Total</span>
+            <span id="drawer-total">₹0</span>
+          </div>
+        </div>
+        <button class="checkout-btn" onclick="goToCheckout()">
+          <span>Checkout</span>
+          <span>Proceed &nbsp;<i class="fas fa-arrow-right"></i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Home Page Script -->
+  <script>
+    // Helper function to render a product grid dynamically
+    function renderProductGrid(gridId, productList) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+
+      let html = '';
+      productList.forEach(prod => {
+        const discountPct = prod.discount || Math.round((((prod.mrp || prod.originalPrice) - prod.price) / (prod.mrp || prod.originalPrice)) * 100);
+        
+        html += `
+          <div class="product-card" onclick="openProductDetail('${prod.id}')">
+            ${discountPct > 0 ? `<div class="discount-badge">${discountPct}% OFF</div>` : ''}
+            <div class="product-image-container">
+              ${productImageHTML(prod, 'product-img')}
+            </div>
+            <div class="delivery-tag">
+              <i class="fas fa-bolt"></i> 10 MINS
+            </div>
+            <h4 class="product-title">${prod.name}</h4>
+            <div class="product-weight">${prod.weight || prod.quantity}</div>
+            
+            <div class="product-action-row" onclick="event.stopPropagation()">
+              <div class="price-box">
+                <span class="price-current">₹${prod.price}</span>
+                ${(prod.mrp || prod.originalPrice) > prod.price ? `<span class="price-mrp">₹${prod.mrp || prod.originalPrice}</span>` : ''}
+              </div>
+              <div class="product-qty-control" data-product-id="${prod.id}">
+                <button class="add-btn" onclick="addToCart('${prod.id}')">ADD</button>
+                <div class="qty-adjust" style="display: none;">
+                  <button onclick="removeFromCart('${prod.id}')">-</button>
+                  <span class="qty-val">1</span>
+                  <button onclick="addToCart('${prod.id}')">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+    }
+
+    // Load and render all product sections on load
+    function renderAllSections() {
+      // 1. 🔥 Trending Now (popularity >= 95) - show max 5
+      const trending = window.products.filter(p => p.popularity >= 95).slice(0, 5);
+      renderProductGrid('trending-grid', trending);
+
+      // 2. 🐱 Cat Favorites (category == 'cat-supplies') - show max 5
+      const catFavs = window.products.filter(p => p.category === 'cat-supplies').slice(0, 5);
+      renderProductGrid('cat-favorites-grid', catFavs);
+
+      // 3. 🥬 Fresh Today (category == 'vegetables-fruits') - show max 5
+      const fresh = window.products.filter(p => p.category === 'vegetables-fruits').slice(0, 5);
+      renderProductGrid('fresh-today-grid', fresh);
+
+      // 4. 🥛 Daily Essentials (category == 'dairy-breakfast') - show max 5
+      const daily = window.products.filter(p => p.category === 'dairy-breakfast').slice(0, 5);
+      renderProductGrid('daily-essentials-grid', daily);
+
+      // 5. 🍫 Chocolates & Sweets (category == 'chocolates-sweets') - show max 5
+      const sweets = window.products.filter(p => p.category === 'chocolates-sweets').slice(0, 5);
+      renderProductGrid('chocolates-sweets-grid', sweets);
+
+      // 6. 💰 Under ₹99 (price < 99, popularity >= 85) - show max 5
+      const under99 = window.products.filter(p => p.price < 99 && p.popularity >= 85).slice(0, 5);
+      renderProductGrid('under-99-grid', under99);
+
+      // 7. ⭐ Best Sellers (rating >= 4.7) - show max 5
+      const bestSellers = window.products.filter(p => p.rating >= 4.7).slice(0, 5);
+      renderProductGrid('best-sellers-grid', bestSellers);
+
+      // 8. 🆕 New Arrivals (IDs containing p21, p31, p51, p71, p85) - show max 5
+      const newIds = ["p21", "p31", "p58", "p76", "p85"];
+      const newArrivals = window.products.filter(p => newIds.includes(p.id));
+      renderProductGrid('new-arrivals-grid', newArrivals);
+
+      // Refresh UI quantity controls
+      updateUI();
+    }
+
+    // 2. Banner Slider Logic (5 Banners)
+    let currentSlide = 0;
+    const slidesContainer = document.getElementById('banner-slides-container');
+    const indicators = document.querySelectorAll('.indicator');
+
+    function gotoSlide(idx) {
+      currentSlide = idx;
+      slidesContainer.style.transform = `translateX(-${idx * 20}%)`; // 20% translation for 5 slides
+      
+      indicators.forEach((ind, i) => {
+        if (i === idx) ind.classList.add('active');
+        else ind.classList.remove('active');
+      });
+    }
+
+    // Auto rotate banners
+    let sliderTimer = setInterval(() => {
+      let next = (currentSlide + 1) % 5;
+      gotoSlide(next);
+    }, 5000);
+
+    // Stop slider rotation on manual click
+    function manualGotoSlide(idx) {
+      clearInterval(sliderTimer);
+      gotoSlide(idx);
+    }
+
+    // 3. Category Click Handlers
+    function goToStore(categoryKey) {
+      sessionStorage.setItem('catcart_active_category', categoryKey);
+      window.location.href = 'product.html';
+    }
+
+    // 4. Cart drawer redirection
+    function goToCheckout() {
+      const user = localStorage.getItem('catcart_user');
+      if (!user) {
+        toggleCartDrawer();
+        openLoginModal();
+      } else {
+        window.location.href = 'checkout.html';
+      }
+    }
+
+    // 5. Open product detail in a popup (upgraded design)
+    function openProductDetail(productId) {
+      const prod = window.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      let detailModal = document.getElementById('product-detail-modal');
+      if (!detailModal) {
+        detailModal = document.createElement('div');
+        detailModal.id = 'product-detail-modal';
+        detailModal.className = 'modal-overlay';
+        document.body.appendChild(detailModal);
+      }
+
+      const discountPct = prod.discount || Math.round((((prod.mrp || prod.originalPrice) - prod.price) / (prod.mrp || prod.originalPrice)) * 100);
+
+      detailModal.innerHTML = `
+        <div class="modal-content" style="max-width: 550px;">
+          <div class="modal-header">
+            <h3>Product Details</h3>
+            <button class="close-modal-btn" onclick="document.getElementById('product-detail-modal').classList.remove('active')">&times;</button>
+          </div>
+          <div class="modal-body" style="display: flex; gap: 20px; align-items: flex-start; padding: 20px;">
+            <div style="width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 12px; border: 1px solid var(--border-light); overflow: hidden;">
+              ${productImageHTML(prod, 'product-img')}
+            </div>
+            <div style="flex-grow: 1;">
+              <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-dark); margin-bottom: 5px;">${prod.name}</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px;">Pack of ${prod.weight || prod.quantity} | ⭐ ${prod.rating || '4.5'}</p>
+              <p style="font-size: 0.85rem; color: #4B5563; margin-bottom: 15px; line-height: 1.4;">${prod.description}</p>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 1.3rem; font-weight: 800; color: var(--text-dark);">₹${prod.price}</span>
+                  ${(prod.mrp || prod.originalPrice) > prod.price ? `<span style="font-size: 0.95rem; text-decoration: line-through; color: var(--text-muted); margin-left: 8px;">₹${prod.mrp || prod.originalPrice}</span>` : ''}
+                  ${discountPct > 0 ? `<div style="font-size: 0.75rem; color: var(--primary-green); font-weight: 700; margin-top: 3px;">Save ₹${(prod.mrp || prod.originalPrice) - prod.price} (${discountPct}% OFF)</div>` : ''}
+                </div>
+                <div class="product-qty-control" data-product-id="${prod.id}">
+                  <button class="add-btn" onclick="addToCart('${prod.id}'); updateModalButtons('${prod.id}');">ADD</button>
+                  <div class="qty-adjust" style="display: none;">
+                    <button onclick="removeFromCart('${prod.id}'); updateModalButtons('${prod.id}');">-</button>
+                    <span class="qty-val">1</span>
+                    <button onclick="addToCart('${prod.id}'); updateModalButtons('${prod.id}');">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      detailModal.classList.add('active');
+      updateModalButtons(prod.id);
+    }
+
+    function updateModalButtons(pid) {
+      const modalControl = document.querySelector('#product-detail-modal .product-qty-control');
+      if (!modalControl) return;
+      const cartItem = getCart().find(item => item.id === pid);
+      const addButton = modalControl.querySelector('.add-btn');
+      const adjustControls = modalControl.querySelector('.qty-adjust');
+      const qtySpan = modalControl.querySelector('.qty-val');
+
+      if (cartItem) {
+        addButton.style.display = 'none';
+        adjustControls.style.display = 'flex';
+        qtySpan.textContent = cartItem.quantity;
+      } else {
+        addButton.style.display = 'block';
+        adjustControls.style.display = 'none';
+      }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllSections();
+      
+      // Update featured sections if cart updates from drawer
+      window.addEventListener('cartUpdated', () => {
+        renderAllSections();
+      });
+    });
+  </script>
+</body>
+</html>

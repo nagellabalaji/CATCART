@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CATCART - Shop Online</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="header-container">
+    <a href="index.html" class="logo-container">
+      <div class="logo-icon">🐱🛒</div>
+      <div class="logo-text">
+        <span>CATCART</span>
+        <span class="sub-brand">10 Meow-nutes</span>
+      </div>
+    </a>
+
+    <!-- Delivery Address Pin -->
+    <div class="address-picker" onclick="openAddressModal()">
+      <div class="address-title">
+        <i class="fas fa-map-marker-alt" style="color: var(--primary-green);"></i>
+        <span id="header-address-label">Delivering to Home</span>
+      </div>
+      <div class="address-desc" id="header-address-detail">24 Purrfect Garden, Meow Nagar</div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="global-search-input" class="search-input" placeholder="Search milk, cat food, bread...">
+    </div>
+
+    <!-- Actions (Login, Cart) -->
+    <div class="nav-actions">
+      <div id="header-account-btn">
+        <button onclick="openLoginModal()" class="login-nav-btn">Login</button>
+      </div>
+
+      <button class="cart-nav-btn" onclick="toggleCartDrawer()">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="header-cart-btn-text">My Cart</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Store Layout -->
+  <main class="main-wrapper store-layout">
+    
+    <!-- Sidebar Navigation (Exactly 15 Categories) -->
+    <aside class="store-sidebar">
+      <div class="sidebar-category-link" data-cat="all" onclick="changeCategory('all')">
+        <span class="sidebar-icon">🛒</span> All Products
+      </div>
+      <div class="sidebar-category-link" data-cat="vegetables-fruits" onclick="changeCategory('vegetables-fruits')">
+        <span class="sidebar-icon">🍅</span> Fruits & Veggies
+      </div>
+      <div class="sidebar-category-link" data-cat="dairy-breakfast" onclick="changeCategory('dairy-breakfast')">
+        <span class="sidebar-icon">🥛</span> Dairy & Bread
+      </div>
+      <div class="sidebar-category-link" data-cat="snacks-munchies" onclick="changeCategory('snacks-munchies')">
+        <span class="sidebar-icon">🍪</span> Snacks & Chips
+      </div>
+      <div class="sidebar-category-link" data-cat="beverages" onclick="changeCategory('beverages')">
+        <span class="sidebar-icon">🥤</span> Beverages
+      </div>
+      <div class="sidebar-category-link" data-cat="cat-supplies" onclick="changeCategory('cat-supplies')">
+        <span class="sidebar-icon">🐱</span> Cat Supplies
+      </div>
+      <div class="sidebar-category-link" data-cat="instant-food" onclick="changeCategory('instant-food')">
+        <span class="sidebar-icon">🍜</span> Instant Food
+      </div>
+      <div class="sidebar-category-link" data-cat="atta-rice-dal" onclick="changeCategory('atta-rice-dal')">
+        <span class="sidebar-icon">🌾</span> Atta, Rice & Dal
+      </div>
+      <div class="sidebar-category-link" data-cat="personal-care" onclick="changeCategory('personal-care')">
+        <span class="sidebar-icon">🧼</span> Personal Care
+      </div>
+      <div class="sidebar-category-link" data-cat="cleaning-essentials" onclick="changeCategory('cleaning-essentials')">
+        <span class="sidebar-icon">🧹</span> Cleaning
+      </div>
+      <div class="sidebar-category-link" data-cat="chocolates-sweets" onclick="changeCategory('chocolates-sweets')">
+        <span class="sidebar-icon">🍫</span> Sweets
+      </div>
+      <div class="sidebar-category-link" data-cat="bakery-bread" onclick="changeCategory('bakery-bread')">
+        <span class="sidebar-icon">🍞</span> Bakery & Bread
+      </div>
+      <div class="sidebar-category-link" data-cat="meat-eggs" onclick="changeCategory('meat-eggs')">
+        <span class="sidebar-icon">🍗</span> Meat & Eggs
+      </div>
+      <div class="sidebar-category-link" data-cat="frozen-foods" onclick="changeCategory('frozen-foods')">
+        <span class="sidebar-icon">❄️</span> Frozen Foods
+      </div>
+      <div class="sidebar-category-link" data-cat="sauces-spreads" onclick="changeCategory('sauces-spreads')">
+        <span class="sidebar-icon">🍯</span> Sauces & Spreads
+      </div>
+      <div class="sidebar-category-link" data-cat="baby-care" onclick="changeCategory('baby-care')">
+        <span class="sidebar-icon">🍼</span> Baby Care
+      </div>
+    </aside>
+
+    <!-- Main Content Grid -->
+    <section class="store-content">
+      
+      <!-- Grid Header with 4 Filters & Sorters -->
+      <div class="store-header-row" style="flex-direction: column; align-items: flex-start; gap: 15px;">
+        <h2 class="store-title" id="active-category-title" style="margin-bottom: 5px;">All Products</h2>
+        
+        <div class="store-filters" style="display: flex; gap: 10px; flex-wrap: wrap; width: 100%;">
+          <!-- Sorting Selection -->
+          <div class="filter-group">
+            <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Sort By</label>
+            <select id="sort-select" class="filter-select" onchange="filterAndRenderProducts()">
+              <option value="popular">Popularity</option>
+              <option value="low-to-high">Price: Low to High</option>
+              <option value="high-to-low">Price: High to Low</option>
+              <option value="rating">Rating</option>
+              <option value="discount">Discount</option>
+            </select>
+          </div>
+
+          <!-- Price Filter -->
+          <div class="filter-group">
+            <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Price</label>
+            <select id="price-filter" class="filter-select" onchange="filterAndRenderProducts()">
+              <option value="all">Any Price</option>
+              <option value="under-50">Under ₹50</option>
+              <option value="50-150">₹50 - ₹150</option>
+              <option value="150-300">₹150 - ₹300</option>
+              <option value="above-300">Above ₹300</option>
+            </select>
+          </div>
+
+          <!-- Rating Filter -->
+          <div class="filter-group">
+            <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Rating</label>
+            <select id="rating-filter" class="filter-select" onchange="filterAndRenderProducts()">
+              <option value="all">Any Rating</option>
+              <option value="4.5">⭐ 4.5 & Above</option>
+              <option value="4.0">⭐ 4.0 & Above</option>
+            </select>
+          </div>
+
+          <!-- Discount Filter -->
+          <div class="filter-group">
+            <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 4px;">Discount</label>
+            <select id="discount-filter" class="filter-select" onchange="filterAndRenderProducts()">
+              <option value="all">Any Discount</option>
+              <option value="10">10% OFF & Above</option>
+              <option value="20">20% OFF & Above</option>
+              <option value="30">30% OFF & Above</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="store-products-grid" style="margin-top: 15px;">
+        <!-- Rendered Dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="main-wrapper">
+    <div class="footer-bottom" style="border-top: 1px solid #E5E7EB; padding-top: 30px; margin-top: 40px;">
+      <p>&copy; 2026 CATCART Quick Commerce. Blinkit Clone Project. Purred with ❤️ by Antigravity.</p>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Checkout Bar -->
+  <div class="floating-cart-bar" id="floating-cart-bar" onclick="toggleCartDrawer()">
+    <span id="floating-bar-text">0 Items | ₹0</span>
+    <span>View Cart <i class="fas fa-chevron-right" style="margin-left: 5px;"></i></span>
+  </div>
+
+  <!-- Cart Drawer Overlay -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3>My Cart Drawer</h3>
+        <button class="close-modal-btn" onclick="toggleCartDrawer()">&times;</button>
+      </div>
+      <div class="cart-drawer-items" id="cart-drawer-items">
+        <!-- Rendered Dynamically -->
+      </div>
+      <div class="cart-drawer-footer" id="cart-drawer-footer">
+        <div class="bill-details">
+          <h4>Bill Details</h4>
+          <div class="bill-row">
+            <span>Subtotal (Item total)</span>
+            <span id="drawer-subtotal">₹0</span>
+          </div>
+          <div class="bill-row savings">
+            <span>Promo Discount</span>
+            <span id="drawer-savings">₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Delivery Partner Fee</span>
+            <span id="drawer-delivery">₹0</span>
+          </div>
+          <div class="bill-row">
+            <span>Handling Charge</span>
+            <span id="drawer-handling">₹0</span>
+          </div>
+          <div class="bill-row total">
+            <span>Grand Total</span>
+            <span id="drawer-total">₹0</span>
+          </div>
+        </div>
+        <button class="checkout-btn" onclick="goToCheckout()">
+          <span>Checkout</span>
+          <span>Proceed &nbsp;<i class="fas fa-arrow-right"></i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Store Logic Script -->
+  <script>
+    let activeCategory = 'all';
+    let currentSearchQuery = '';
+
+    const categoryTitles = {
+      'all': 'All Products',
+      'vegetables-fruits': 'Fresh Fruits & Vegetables',
+      'dairy-breakfast': 'Dairy, Bread & Eggs',
+      'snacks-munchies': 'Snacks, Chips & Biscuits',
+      'beverages': 'Cold Drinks & Juices',
+      'cat-supplies': 'Cat Food & Toys',
+      'instant-food': 'Noodles & Instant Food',
+      'atta-rice-dal': 'Atta, Rice & Dals',
+      'personal-care': 'Personal Care & Hygiene',
+      'cleaning-essentials': 'Cleaning & Household',
+      'chocolates-sweets': 'Chocolates & Canned Sweets',
+      'bakery-bread': 'Bakery Breads & Cakes',
+      'meat-eggs': 'Fresh Meat & Eggs',
+      'frozen-foods': 'Frozen Snacks & Veggies',
+      'sauces-spreads': 'Sauces, Jam & Nut Spreads',
+      'baby-care': 'Baby Diapers & Toiletries'
+    };
+
+    // Load category on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const storedCategory = sessionStorage.getItem('catcart_active_category');
+      if (storedCategory) {
+        activeCategory = storedCategory;
+        sessionStorage.removeItem('catcart_active_category');
+      }
+
+      // Highlight active sidebar menu link
+      updateSidebarActiveLink();
+      // Render
+      filterAndRenderProducts();
+
+      // Listen to cart update event
+      window.addEventListener('cartUpdated', () => {
+        filterAndRenderProducts(null, currentSearchQuery);
+      });
+    });
+
+    function updateSidebarActiveLink() {
+      document.querySelectorAll('.sidebar-category-link').forEach(link => {
+        if (link.dataset.cat === activeCategory) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+      // Title
+      document.getElementById('active-category-title').textContent = categoryTitles[activeCategory] || 'Products';
+    }
+
+    function changeCategory(cat) {
+      activeCategory = cat;
+      updateSidebarActiveLink();
+      filterAndRenderProducts();
+    }
+
+    // Dynamic Filter & Search function
+    function filterAndRenderProducts(catOverride = null, searchOverride = null) {
+      const cat = catOverride !== null ? catOverride : activeCategory;
+      const search = searchOverride !== null ? searchOverride : currentSearchQuery;
+      currentSearchQuery = search;
+
+      let filtered = window.products;
+
+      // 1. Filter by category
+      if (cat !== 'all') {
+        filtered = filtered.filter(p => p.category === cat);
+      }
+
+      // 2. Filter by search query
+      if (search.trim() !== '') {
+        filtered = filtered.filter(p => 
+          p.name.toLowerCase().includes(search.toLowerCase()) || 
+          p.category.toLowerCase().includes(search.toLowerCase()) ||
+          (p.description && p.description.toLowerCase().includes(search.toLowerCase())) ||
+          (p.weight && p.weight.toLowerCase().includes(search.toLowerCase())) ||
+          (p.quantity && p.quantity.toLowerCase().includes(search.toLowerCase()))
+        );
+      }
+
+      // 3. Filter by Price Range
+      const priceVal = document.getElementById('price-filter').value;
+      if (priceVal === 'under-50') {
+        filtered = filtered.filter(p => p.price < 50);
+      } else if (priceVal === '50-150') {
+        filtered = filtered.filter(p => p.price >= 50 && p.price <= 150);
+      } else if (priceVal === '150-300') {
+        filtered = filtered.filter(p => p.price >= 150 && p.price <= 300);
+      } else if (priceVal === 'above-300') {
+        filtered = filtered.filter(p => p.price > 300);
+      }
+
+      // 4. Filter by Rating
+      const ratingVal = document.getElementById('rating-filter').value;
+      if (ratingVal !== 'all') {
+        const minRating = parseFloat(ratingVal);
+        filtered = filtered.filter(p => p.rating >= minRating);
+      }
+
+      // 5. Filter by Discount
+      const discountVal = document.getElementById('discount-filter').value;
+      if (discountVal !== 'all') {
+        const minDiscount = parseInt(discountVal);
+        filtered = filtered.filter(p => {
+          const discountPct = p.discount || Math.round((((p.mrp || p.originalPrice) - p.price) / (p.mrp || p.originalPrice)) * 100);
+          return discountPct >= minDiscount;
+        });
+      }
+
+      // 6. Sorting
+      const sortVal = document.getElementById('sort-select').value;
+      if (sortVal === 'low-to-high') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === 'high-to-low') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortVal === 'rating') {
+        filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      } else if (sortVal === 'discount') {
+        filtered.sort((a, b) => {
+          const discA = a.discount || Math.round((((a.mrp || a.originalPrice) - a.price) / (a.mrp || a.originalPrice)) * 100);
+          const discB = b.discount || Math.round((((b.mrp || b.originalPrice) - b.price) / (b.mrp || b.originalPrice)) * 100);
+          return discB - discA;
+        });
+      } else {
+        // Relevance / popularity
+        filtered.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+      }
+
+      renderProductsGrid(filtered);
+    }
+
+    // Actually renders the cards to the grid container
+    function renderProductsGrid(list) {
+      const grid = document.getElementById('store-products-grid');
+      if (!grid) return;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
+            <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 15px; color: #d1d5db;"></i>
+            <h3>No products found!</h3>
+            <p>Try clearing your filters or search for something else like "milk" or "cat".</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      list.forEach(prod => {
+        const discountPct = prod.discount || Math.round((((prod.mrp || prod.originalPrice) - prod.price) / (prod.mrp || prod.originalPrice)) * 100);
+        
+        html += `
+          <div class="product-card" onclick="openProductDetail('${prod.id}')">
+            ${discountPct > 0 ? `<div class="discount-badge">${discountPct}% OFF</div>` : ''}
+            <div class="product-image-container">
+              ${productImageHTML(prod, 'product-img')}
+            </div>
+            <div class="delivery-tag">
+              <i class="fas fa-bolt"></i> 10 MINS
+            </div>
+            <h4 class="product-title">${prod.name}</h4>
+            <div class="product-weight">${prod.weight || prod.quantity}</div>
+            
+            <div class="product-action-row" onclick="event.stopPropagation()">
+              <div class="price-box">
+                <span class="price-current">₹${prod.price}</span>
+                ${(prod.mrp || prod.originalPrice) > prod.price ? `<span class="price-mrp">₹${prod.mrp || prod.originalPrice}</span>` : ''}
+              </div>
+              <div class="product-qty-control" data-product-id="${prod.id}">
+                <button class="add-btn" onclick="addToCart('${prod.id}')">ADD</button>
+                <div class="qty-adjust" style="display: none;">
+                  <button onclick="removeFromCart('${prod.id}')">-</button>
+                  <span class="qty-val">1</span>
+                  <button onclick="addToCart('${prod.id}')">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      grid.innerHTML = html;
+      updateUI();
+    }
+
+    // Reusable details popup modal (matching index.html)
+    function openProductDetail(productId) {
+      const prod = window.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      let detailModal = document.getElementById('product-detail-modal');
+      if (!detailModal) {
+        detailModal = document.createElement('div');
+        detailModal.id = 'product-detail-modal';
+        detailModal.className = 'modal-overlay';
+        document.body.appendChild(detailModal);
+      }
+
+      const discountPct = prod.discount || Math.round((((prod.mrp || prod.originalPrice) - prod.price) / (prod.mrp || prod.originalPrice)) * 100);
+
+      detailModal.innerHTML = `
+        <div class="modal-content" style="max-width: 550px;">
+          <div class="modal-header">
+            <h3>Product Details</h3>
+            <button class="close-modal-btn" onclick="document.getElementById('product-detail-modal').classList.remove('active')">&times;</button>
+          </div>
+          <div class="modal-body" style="display: flex; gap: 20px; align-items: flex-start; padding: 20px;">
+            <div style="width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; background: #ffffff; border-radius: 12px; border: 1px solid var(--border-light); overflow: hidden;">
+              ${productImageHTML(prod, 'product-img')}
+            </div>
+            <div style="flex-grow: 1;">
+              <h2 style="font-size: 1.25rem; font-weight: 800; color: var(--text-dark); margin-bottom: 5px;">${prod.name}</h2>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px;">Pack of ${prod.weight || prod.quantity} | ⭐ ${prod.rating || '4.5'}</p>
+              <p style="font-size: 0.85rem; color: #4B5563; margin-bottom: 15px; line-height: 1.4;">${prod.description}</p>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-size: 1.3rem; font-weight: 800; color: var(--text-dark);">₹${prod.price}</span>
+                  ${(prod.mrp || prod.originalPrice) > prod.price ? `<span style="font-size: 0.95rem; text-decoration: line-through; color: var(--text-muted); margin-left: 8px;">₹${prod.mrp || prod.originalPrice}</span>` : ''}
+                  ${discountPct > 0 ? `<div style="font-size: 0.75rem; color: var(--primary-green); font-weight: 700; margin-top: 3px;">Save ₹${(prod.mrp || prod.originalPrice) - prod.price} (${discountPct}% OFF)</div>` : ''}
+                </div>
+                <div class="product-qty-control" data-product-id="${prod.id}">
+                  <button class="add-btn" onclick="addToCart('${prod.id}'); updateModalButtons('${prod.id}');">ADD</button>
+                  <div class="qty-adjust" style="display: none;">
+                    <button onclick="removeFromCart('${prod.id}'); updateModalButtons('${prod.id}');">-</button>
+                    <span class="qty-val">1</span>
+                    <button onclick="addToCart('${prod.id}'); updateModalButtons('${prod.id}');">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      detailModal.classList.add('active');
+      updateModalButtons(prod.id);
+    }
+
+    function updateModalButtons(pid) {
+      const modalControl = document.querySelector('#product-detail-modal .product-qty-control');
+      if (!modalControl) return;
+      const cartItem = getCart().find(item => item.id === pid);
+      const addButton = modalControl.querySelector('.add-btn');
+      const adjustControls = modalControl.querySelector('.qty-adjust');
+      const qtySpan = modalControl.querySelector('.qty-val');
+
+      if (cartItem) {
+        addButton.style.display = 'none';
+        adjustControls.style.display = 'flex';
+        qtySpan.textContent = cartItem.quantity;
+      } else {
+        addButton.style.display = 'block';
+        adjustControls.style.display = 'none';
+      }
+    }
+
+    // Checkout Redirection
+    function goToCheckout() {
+      const user = localStorage.getItem('catcart_user');
+      if (!user) {
+        toggleCartDrawer();
+        openLoginModal();
+      } else {
+        window.location.href = 'checkout.html';
+      }
+    }
+  </script>
+</body>
+</html>
